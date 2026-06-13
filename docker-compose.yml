@@ -1,0 +1,40 @@
+version: '3.8'
+# Наш сервис с базой данных
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: diabetes_db
+    environment:
+      POSTGRES_USER: diabetes_user
+      POSTGRES_PASSWORD: Admin
+      POSTGRES_DB: diabetes_db
+    ports:
+      - "5432:5432"
+# Объявляем тома для постоянного хранения данных БД
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U diabetes_user -d diabetes_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+# Наш сервис с приложением
+  app:
+    build: .
+    container_name: diabetes_app
+    # Файл с переменными окружения для приложения
+    env_file:
+      - .env.docker
+    # Пробрасываем порт приложения на хост
+    ports:
+      - "8000:8000"
+    depends_on:
+      # Ждем, пока БД полностью запустится
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+

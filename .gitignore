@@ -1,0 +1,42 @@
+# Виртуальное окружение
+.venv/
+venv/
+env/
+
+# Переменные окружения (секреты)
+.env
+.env.docker
+*.env
+*.env.local
+
+# Файлы IDE
+.idea/
+.vscode/
+*.iml
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+
+# Логи и базы данных
+*.log
+*.db
+*.sqlite3
+
+# Графики matplotlib (если сохраняете временные)
+*.png
+*.jpg
+
+# Докер-объёмы (не нужно в репозитории)
+postgres_data/
+
+# Файлы, созданные при запуске (например, тестовые)
+test_echo_output.json
